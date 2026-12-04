@@ -192,6 +192,15 @@ header{
 }
 #mute-btn{right:18px}
 #theme-btn{right:64px}
+.mobile-preferences{display:none}
+@media(max-width:767px){
+  .mobile-preferences{display:flex;align-items:center;gap:8px;padding:12px 4px 2px;margin-top:12px;border-top:1px solid var(--line)}
+  .mobile-preferences span{font-family:var(--mono);font-size:10px;color:var(--ink-soft);margin-right:auto}
+  .mobile-preferences #mute-btn,.mobile-preferences #theme-btn{position:static;width:44px;height:44px;flex:0 0 44px;box-shadow:none}
+  #nav-toggle{min-width:44px;min-height:44px}
+  .nav-links{max-height:calc(100dvh - 80px);overflow-y:auto;overscroll-behavior:contain}
+  body > #mute-btn,body > #theme-btn{display:none}
+}
 #mute-btn:hover,#theme-btn:hover{opacity:1}
 #mute-btn:active,#theme-btn:active{transform:scale(.94)}
 #mute-btn.muted{text-decoration:line-through;opacity:.55}
@@ -422,7 +431,7 @@ footer .brand{font-size:16px}
 
 <nav>
   <a class="brand" href="#top">VOLUMETRIC THINKING</a>
-  <button id="nav-toggle" aria-label="Menu">☰</button>
+  <button id="nav-toggle" aria-label="Menu" aria-controls="nav-links" aria-expanded="false">☰</button>
   <div class="nav-links" id="nav-links">
     <a href="#shift">Problem</a>
     <a href="#idea">Idea</a>
@@ -430,6 +439,7 @@ footer .brand{font-size:16px}
     <a href="#author">About</a>
     <a href="#cta">Prints</a>
     <a class="pill" href="https://mybook.to/VolumetricThinking" target="_blank" rel="noopener">Buy eBook ↗</a>
+    <div class="mobile-preferences" id="mobile-preferences"><span>Preferences</span></div>
   </div>
 </nav>
 
@@ -757,16 +767,32 @@ footer .brand{font-size:16px}
 (function(){
   var toggle = document.getElementById('nav-toggle');
   var links = document.getElementById('nav-links');
+  var prefs = document.getElementById('mobile-preferences');
+  var mute = document.getElementById('mute-btn');
+  var theme = document.getElementById('theme-btn');
+  var marker = document.getElementById('style-btn');
+  var mobile = window.matchMedia('(max-width: 767px)');
+  function setOpen(open){
+    links.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+  function syncControls(){
+    if (mobile.matches){ prefs.appendChild(theme); prefs.appendChild(mute); }
+    else { marker.parentNode.insertBefore(mute, marker); marker.parentNode.insertBefore(theme, marker); }
+    setOpen(false);
+  }
+  syncControls();
+  if (mobile.addEventListener) mobile.addEventListener('change', syncControls);
+  else mobile.addListener(syncControls);
   toggle.addEventListener('click', function(e){
     e.stopPropagation();
-    links.classList.toggle('open');
+    setOpen(!links.classList.contains('open'));
   });
   links.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click', function(){ links.classList.remove('open'); });
+    a.addEventListener('click', function(){ setOpen(false); });
   });
   document.addEventListener('click', function(e){
-    if (!links.contains(e.target) && e.target !== toggle)
-      links.classList.remove('open');
+    if (!links.contains(e.target) && e.target !== toggle) setOpen(false);
   });
 })();
 
@@ -864,6 +890,8 @@ window.setAuthorPhoto = function(dataURL){
   function paint(){
     btn.classList.toggle('muted', muted);
     btn.title = muted ? 'Unmute music (M)' : 'Mute music (M)';
+    btn.setAttribute('aria-label', muted ? 'Unmute music' : 'Mute music');
+    btn.setAttribute('aria-pressed', String(muted));
   }
   paint();
   function tryPlay(){ if (!muted) audio.play().catch(function(){}); }
@@ -1006,7 +1034,10 @@ function applyTheme(){
   if (textMatE) textMatE.color.set(p.title);
   if (contMatE) contMatE.color.set(p.paper);
   var tb = document.getElementById('theme-btn');
-  if (tb) tb.textContent = STYLE.theme === 'dark' ? '◑' : '◐';
+  if (tb){
+    tb.textContent = STYLE.theme === 'dark' ? '◑' : '◐';
+    tb.setAttribute('aria-label', STYLE.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  }
   if (typeof render === 'function' && typeof pattern !== 'undefined') render();
 }
 window.toggleTheme = function(){
