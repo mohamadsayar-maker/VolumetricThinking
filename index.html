@@ -6,10 +6,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Volumetric Thinking, the book</title>
-<meta name="description" content="Volumetric Thinking, a book about the next shift in digital product design. Purchase the digital edition or register for the print edition.">
+<meta name="description" content="Volumetric Thinking: six cognitive shifts and practical tools for spatial experience design, contextual AI and product design beyond the screen.">
 <link rel="canonical" href="https://volthinking.com">
 <meta property="og:title" content="Volumetric Thinking, the book">
-<meta property="og:description" content="A cognitive shift for spatial experience design. Purchase the digital edition or register for the print edition.">
+<meta property="og:description" content="A cognitive shift for spatial experience design. Six lenses, practical methods and a perspective on spatial intelligence.">
 <meta property="og:url" content="https://volthinking.com">
 <meta property="og:type" content="website">
 <!-- add og:image when you export a still: <meta property="og:image" content="https://volthinking.com/og.png"> -->
@@ -477,6 +477,15 @@ footer .brand{font-size:16px}
   .hero-ctas .cta-outline,.cta-row .cta-outline{order:-1}
 }
 
+.foreword{padding-top:48px;padding-bottom:72px}
+.foreword .kicker{margin-bottom:14px;letter-spacing:.14em}
+.foreword .kicker a{text-decoration:none;border-bottom:1px solid var(--line)}
+.foreword .lede{max-width:650px}
+.foreword-credit{font-family:var(--mono);font-size:11px;color:var(--ink-soft);margin-top:14px}
+.book-parts .compare-label{margin-bottom:8px}
+.practice-tools .aud{padding:20px 0}
+@media(max-width:1023px){nav .nav-links{gap:10px}}
+@media(max-width:767px){nav .nav-links{gap:0}.foreword{padding-top:36px;padding-bottom:56px}}
 </style>
 </head>
 <body>
@@ -487,9 +496,10 @@ footer .brand{font-size:16px}
   <div class="nav-links" id="nav-links">
     <a href="#shift">Problem</a>
     <a href="#idea">Idea</a>
-    <a href="#gain">Objective</a>
+    <a href="#inside">Book</a>
+    <a href="#gain">Practice</a>
     <a href="#author">About</a>
-    <a href="#cta">Prints</a>
+    <a href="#cta">Print</a>
     <a class="pill" href="https://mybook.to/VolumetricThinking" target="_blank" rel="noopener">Buy eBook ↗</a>
     <div class="mobile-preferences" id="mobile-preferences"><span>Preferences</span></div>
   </div>
@@ -512,94 +522,31 @@ footer .brand{font-size:16px}
 <!-- ═══ THE STORY — problem → tension → idea → framework → value →
         author → invitation ═══ -->
 
-<!-- 2 · Opening provocation -->
-<section id="shift">
-  <div class="kicker">The shift</div>
-  <h2>Computing is leaving the screen.<br>Design thinking has not caught up.</h2>
-  <p class="body-copy">For decades, digital products have been shaped by the
-  logic of pages, panels, windows, and rectangular displays.</p>
-  <p class="body-copy">Now software is beginning to move into rooms, objects,
-  bodies, and physical environments. Yet many spatial products still rely on
-  the same assumptions we learned from websites and mobile apps.</p>
-  <p class="body-copy">We place interfaces in three-dimensional space and call
-  them spatial, even when nothing fundamental has changed.</p>
-  <blockquote class="pull">A floating panel is not automatically a spatial
-  experience.</blockquote>
+<section id="foreword" class="foreword">
+  <div class="kicker">Foreword by <a href="https://uk.linkedin.com/in/keiichi-matsuda-914b5214" target="_blank" rel="noopener">Keiichi Matsuda ↗</a></div>
+  <p class="lede rv">“The result is Volumetric Thinking, a practical and inspiring guide to design for spatial computing, reinforced by nearly two decades of design experience.”</p>
+  <p class="foreword-credit">Director, Liquid City</p>
 </section>
 
-<!-- 3 · Why the book exists -->
-<section id="problem" style="padding-top:0">
+<section id="shift" style="padding-top:0">
   <div class="kicker">The problem</div>
-  <h2>New technology requires more than new interface patterns.</h2>
-  <p class="body-copy">Spatial computing is often treated as an extension of
-  screen design. Panels are moved into space. Menus are attached to objects.
-  Familiar applications are recreated around the user.</p>
-  <p class="body-copy">But spatial experience design introduces different
-  questions.</p>
-  <div class="q-lines rv">
-    <p>Where is the user's attention?</p>
-    <p>How does the body participate?</p>
-    <p>What does the environment contribute?</p>
-    <p>How should digital behaviour respond to movement, scale, proximity,
-    memory, and context?</p>
+  <h2>Computing is leaving the screen.<br>Design thinking has not caught up.</h2>
+  <p class="body-copy">For decades, digital products have been shaped by pages, panels, windows and rectangular displays. Now software can occupy rooms, respond to objects and involve the body, yet many spatial products still inherit the assumptions of screen-based design.</p>
+  <p class="body-copy">Wireframes cannot fully describe movement through space. A flow diagram can hide physical effort, perceptual overload and social discomfort. The difficulty is not a lack of design experience, but the need to reconsider the mental model.</p>
+  <blockquote class="pull">A floating panel is not automatically a spatial experience.</blockquote>
+  <div class="compare rv">
+    <div class="compare-col compare-old"><div class="compare-label">Screen-based thinking</div><ul><li>Pages</li><li>Panels</li><li>Flows</li><li>Clicks</li><li>Fixed viewpoints</li><li>Isolated interfaces</li></ul></div>
+    <div class="compare-col compare-new"><div class="compare-label">Volumetric thinking</div><ul><li>Environments</li><li>Relationships</li><li>Behaviour</li><li>Movement</li><li>Embodiment</li><li>Context</li></ul></div>
   </div>
-  <p class="body-copy"><em>Volumetric Thinking</em> was written to help
-  designers reason about these questions more clearly.</p>
-  <p class="support-note rv">This is not a book about making interfaces look
-  three-dimensional. It is about changing how we think when the environment
-  itself becomes part of the product.</p>
 </section>
 
-<!-- 4 · Why now -->
 <section id="why-now" style="padding-top:0">
   <div class="kicker">Why now</div>
   <h2>The environment is becoming computable.</h2>
-  <p class="body-copy">Spatial hardware is becoming more capable. AI systems
-  are beginning to understand images, objects, rooms, movement, and intent.
-  Digital experiences are moving beyond isolated screens and becoming embedded
-  in the world around us.</p>
-  <div class="q-lines rv">
-    <p>Rooms can become interfaces.</p>
-    <p>Objects can become contextual.</p>
-    <p>Interactions can respond to place, behaviour, and change over time.</p>
-  </div>
-  <p class="body-copy">The design language for this future is still being
-  formed. The decisions designers make now may become the conventions that
-  shape spatial products for years to come.</p>
-  <blockquote class="pull">The future of XR is not about wearing computers.
-  It is about making the environment itself computable.</blockquote>
+  <p class="body-copy">Spatial computing and AI are changing what digital systems can perceive, remember and respond to. Rooms, objects, bodies and social situations can become part of the experience rather than simply its background.</p>
+  <p class="body-copy">The opportunity is not to fill the world with more interfaces. It is to design systems that understand where they are, what people are doing, and when to help or recede.</p>
 </section>
 
-<!-- 5 · The reader's current struggle -->
-<section id="challenge" style="padding-top:0">
-  <div class="kicker">The design challenge</div>
-  <h2>You may know how to design a product, but still feel unprepared to
-  design a world.</h2>
-  <p class="body-copy">Many experienced designers enter spatial projects with
-  strong skills in product thinking, interaction design, visual systems,
-  prototyping, and user research. But familiar tools begin to feel
-  incomplete.</p>
-  <p class="body-copy">Wireframes do not describe movement through space. Page
-  hierarchies do not capture relationships between people, objects, and
-  environments. Linear user flows cannot always represent experiences that
-  unfold through attention, proximity, gesture, memory, and context.</p>
-  <p class="body-copy">The difficulty is not a lack of design experience. It
-  is that spatial products require a different mental model.</p>
-  <div class="compare rv">
-    <div class="compare-col compare-old">
-      <div class="compare-label">Screen-based thinking</div>
-      <ul><li>Pages</li><li>Panels</li><li>Flows</li><li>Clicks</li>
-      <li>Fixed viewpoints</li><li>Isolated interfaces</li></ul>
-    </div>
-    <div class="compare-col compare-new">
-      <div class="compare-label">Volumetric thinking</div>
-      <ul><li>Environments</li><li>Relationships</li><li>Behaviour</li>
-      <li>Movement</li><li>Embodiment</li><li>Context</li></ul>
-    </div>
-  </div>
-</section>
-
-<!-- 6 · The core proposition -->
 <section id="idea" style="padding-top:0">
   <div class="kicker">The idea</div>
   <h2>Volumetric Thinking is a way of seeing before it is a way of making.</h2>
@@ -614,12 +561,9 @@ footer .brand{font-size:16px}
     <p>Between intelligence and context.</p>
     <p>Between what is happening now and what the system remembers over time.</p>
   </div>
-  <p class="body-copy">The book introduces six cognitive shifts that help
-  designers move from screen-based assumptions toward spatial-native
-  thinking.</p>
+  <p class="body-copy">The book introduces six cognitive shifts that help designers move beyond screen-based assumptions. They are not rules. They are lenses. Screens, hierarchy and flows still have their place.</p>
 </section>
 
-<!-- 7 · The six shifts -->
 <section id="shifts" style="padding-top:0">
   <div class="kicker">The framework</div>
   <h2>Six shifts for designing beyond the frame</h2>
@@ -627,81 +571,69 @@ footer .brand{font-size:16px}
     <div class="theme">
       <div class="num">01</div>
       <h3>From surfaces to volumes</h3>
-      <p><span class="ft">From</span> designing bounded canvases: pages,
-      frames, and screens.<br><span class="ft">To</span> shaping fields of
-      attention and interaction that surround the user.</p>
+      <p><span class="ft">From</span> composing bounded surfaces.<br><span class="ft">To</span> organising attention, information and interaction throughout a volume.</p>
     </div>
     <div class="theme">
       <div class="num">02</div>
       <h3>From hierarchy to proximity</h3>
-      <p><span class="ft">From</span> importance expressed through size,
-      contrast, and placement on a surface.<br><span class="ft">To</span>
-      importance expressed through distance, orientation, and reach.</p>
+      <p><span class="ft">From</span> expressing importance visually.<br><span class="ft">To</span> designing relationships through distance, reach, ownership and trust.</p>
     </div>
     <div class="theme">
       <div class="num">03</div>
       <h3>From screens to environments</h3>
-      <p><span class="ft">From</span> the product as a frame the user looks
-      at.<br><span class="ft">To</span> the product as a system the user is
-      inside.</p>
+      <p><span class="ft">From</span> designing within a frame.<br><span class="ft">To</span> designing for places that already have purpose, context and constraints.</p>
     </div>
     <div class="theme">
       <div class="num">04</div>
       <h3>From flow to choreography</h3>
-      <p><span class="ft">From</span> journeys described as screens, states,
-      and clicks.<br><span class="ft">To</span> journeys that unfold through
-      the body: looking, turning, reaching, moving.</p>
+      <p><span class="ft">From</span> sequencing system states.<br><span class="ft">To</span> choreographing attention, movement, posture and recovery.</p>
     </div>
     <div class="theme">
       <div class="num">05</div>
       <h3>From interface to embodiment</h3>
-      <p><span class="ft">From</span> the user as an operator outside the
-      system.<br><span class="ft">To</span> the body as part of the system.</p>
+      <p><span class="ft">From</span> treating the body as an input mechanism.<br><span class="ft">To</span> designing for the person inhabiting the experience, including their comfort and accessibility.</p>
     </div>
     <div class="theme">
       <div class="num">06</div>
       <h3>From static layout to adaptive spatial intelligence</h3>
-      <p><span class="ft">From</span> fixed layouts that stay the same
-      regardless of context.<br><span class="ft">To</span> environments that
-      reorganise around intent and learn over time.</p>
+      <p><span class="ft">From</span> fixed arrangements.<br><span class="ft">To</span> context-aware systems that balance adaptation, stability and human agency.</p>
     </div>
   </div>
 </section>
 
-<!-- 9 · Reader transformation -->
+<section id="inside" style="padding-top:0">
+  <div class="kicker">Inside the book</div>
+  <h2>Three parts. Eleven chapters.</h2>
+  <div class="aud-list book-parts">
+    <div class="aud rv"><div class="compare-label">Part I · Chapters 1–2</div><h3>The Screen-Shaped Mistake</h3><p>Understand how inherited design habits shape spatial products, and how their consequences are felt by the people using them.</p></div>
+    <div class="aud rv"><div class="compare-label">Part II · Chapters 3–8</div><h3>The Six Shifts of Volumetric Thinking</h3><p>Explore six cognitive lenses for volume, proximity, environment, choreography, embodiment and adaptation.</p></div>
+    <div class="aud rv"><div class="compare-label">Part III · Chapters 9–11</div><h3>Putting Volumetric Thinking into Practice</h3><p>Decide whether a product should be spatial, define its advantage, prototype and critique ideas, and design spatial AI.</p></div>
+  </div>
+</section>
+
 <section id="gain" style="padding-top:0">
-  <div class="kicker">What you will gain</div>
-  <h2>Move from placing interfaces in space to designing experiences that
-  belong there.</h2>
-  <p class="body-copy">By the end of the book, readers should be better
-  equipped to:</p>
-  <div class="q-lines rv">
-    <p>Recognise when a spatial product is still relying on screen-based
-    assumptions.</p>
-    <p>Decide when an experience should use space, movement, embodiment, or
-    environmental context.</p>
-    <p>Design relationships between people, objects, information, and
-    intelligent systems.</p>
-    <p>Evaluate concepts using spatial-native principles rather than visual
-    novelty.</p>
-    <p>Communicate spatial ideas clearly across multidisciplinary teams.</p>
-    <p>Create experiences that feel situated, intentional, and native to the
-    world around them.</p>
+  <div class="kicker">From theory to practice</div>
+  <h2>Not every product should be spatial.</h2>
+  <p class="body-copy">Space must earn its place in the product. The question is not how to make an experience spatial, but what becomes meaningfully better because it exists in space.</p>
+  <p class="body-copy">Each chapter ends with a practical question or exercise. Use these tools throughout product definition, exploration, prototyping and critique.</p>
+  <div class="aud-list practice-tools">
+    <div class="aud rv"><h3>Spatial Worthiness Test</h3><p>Decide whether space genuinely improves the experience.</p></div>
+    <div class="aud rv"><h3>Spatial Product Brief</h3><p>Define the spatial advantage, anchors, zones, modes and boundaries before designing the interface.</p></div>
+    <div class="aud rv"><h3>Choreography Map &amp; Body Audit</h3><p>Account for attention, movement, physical effort, comfort and accessibility.</p></div>
+    <div class="aud rv"><h3>Adaptation Contract</h3><p>Define what stays stable, what may adapt, what requires permission and how people recover.</p></div>
+    <div class="aud rv"><h3>Volumetric Critique</h3><p>Prototype the uncertainty and evaluate experiences in the medium, rather than relying on screenshots or polished demos.</p></div>
   </div>
-  <div class="ba rv">
-    <div class="ba-panel ba-before">
-      <div class="ba-label">Before</div>
-      <p>How do we place this interface into space?</p>
-    </div>
-    <div class="ba-panel ba-after">
-      <div class="ba-label">After</div>
-      <p>What experience becomes possible because space is part of the
-      system?</p>
-    </div>
-  </div>
+  <div class="ba rv"><div class="ba-panel ba-before"><div class="ba-label">Before</div><p>How do we place this interface into space?</p></div><div class="ba-panel ba-after"><div class="ba-label">After</div><p>What experience becomes possible because space is part of the system?</p></div></div>
 </section>
 
-<!-- 10 · Who it is for -->
+<section id="spatial-ai" style="padding-top:0">
+  <div class="kicker">When AI leaves the chat box</div>
+  <h2>When intelligence acquires a presence.</h2>
+  <p class="body-copy">As AI moves into physical environments, the challenge is no longer simply what intelligence can do, but when, where and how it should participate.</p>
+  <p class="body-copy">The book explores ambient helpfulness, privacy, bystanders, permission and the visible consequences of intelligent action. It asks how systems can respond to context without creating clutter, instability or losing human agency.</p>
+  <blockquote class="pull">Context is information, not permission.</blockquote>
+</section>
+
 <section id="who" style="padding-top:0">
   <div class="kicker">Who it is for</div>
   <h2>For people shaping products beyond the screen</h2>
@@ -717,7 +649,7 @@ footer .brand{font-size:16px}
       patterns and platform conventions.</p>
     </div>
     <div class="aud rv">
-      <h3>Creative technologists and prototypers</h3>
+      <h3>Developers, creative technologists and prototypers</h3>
       <p>Exploring new forms of interaction through emerging hardware,
       sensors, AI, and real-time environments.</p>
     </div>
@@ -734,7 +666,6 @@ footer .brand{font-size:16px}
   </div>
 </section>
 
-<!-- 11 · Author story -->
 <section id="author" style="padding-top:0">
   <div class="kicker">About the author</div>
   <h2>Written from two decades of designing across screens, systems, and
@@ -771,7 +702,6 @@ footer .brand{font-size:16px}
   </div>
 </section>
 
-<!-- 13 · Final call to action -->
 <section id="cta" style="padding-top:0">
   <h2>Begin thinking beyond the screen.</h2>
   <p class="body-copy">Get the digital edition of <em>Volumetric Thinking</em>, or register your interest in the upcoming print edition.</p>
