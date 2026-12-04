@@ -486,6 +486,23 @@ footer .brand{font-size:16px}
 .practice-tools .aud{padding:20px 0}
 @media(max-width:1023px){nav .nav-links{gap:10px}}
 @media(max-width:767px){nav .nav-links{gap:0}.foreword{padding-top:36px;padding-bottom:56px}}
+/* Match paired purchase actions at every viewport size. */
+.hero-ctas,.cta-row{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  width:100%;max-width:380px;align-items:stretch;gap:14px;
+}
+.hero-ctas a,.cta-row .cta-primary,.cta-row .cta-outline{
+  width:100%;min-width:0;max-width:none;min-height:50px;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:12px 16px;white-space:nowrap;
+}
+@media(max-width:767px){
+  .hero-ctas,.cta-row{max-width:360px;gap:10px}
+  .hero-ctas a,.cta-row .cta-primary,.cta-row .cta-outline{
+    min-height:48px;padding:10px 8px;
+  }
+}
+
 </style>
 </head>
 <body>
