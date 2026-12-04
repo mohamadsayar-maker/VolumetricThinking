@@ -470,6 +470,13 @@ footer .brand{font-size:16px}
 .hero-unavailable header#top{height:auto;min-height:0;padding-top:76px;padding-bottom:40px}
 .hero-unavailable .hero-kicker,.hero-unavailable .hero-ctas{opacity:1;transform:none}
 
+/* Folded phones: equal-width actions, print first, purchase second. */
+@media (max-width:767px){
+  .hero-ctas,.cta-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:360px;width:100%}
+  .hero-ctas a,.cta-row .cta-primary,.cta-row .cta-outline{width:100%;min-width:0;max-width:none;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(10px,2.9vw,12px);letter-spacing:.04em;padding:10px 8px;white-space:nowrap}
+  .hero-ctas .cta-outline,.cta-row .cta-outline{order:-1}
+}
+
 </style>
 </head>
 <body>
