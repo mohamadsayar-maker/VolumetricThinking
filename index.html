@@ -430,12 +430,12 @@ footer .brand{font-size:16px}
 @media (max-width:767px), (max-width:1366px) and (pointer:coarse){
   nav{padding:10px max(20px,env(safe-area-inset-right)) 10px max(20px,env(safe-area-inset-left))}
   .brand{font-size:clamp(11px,3vw,14px);letter-spacing:.14em}
-  header#top{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;padding:76px 0 28px;overflow:hidden}
-  #icv{position:relative;inset:auto;width:100%;height:clamp(190px, min(88vw,calc(100svh - 280px)),440px);overflow:hidden;flex:none;touch-action:pan-y pinch-zoom}
+  header#top{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;padding:62px 0 28px;overflow:hidden}
+  #icv{position:relative;inset:auto;width:100%;height:clamp(260px,108vw,560px);overflow:hidden;flex:none;touch-action:pan-y pinch-zoom}
   .hero-content{position:relative;inset:auto;width:100%;padding:0 20px!important;gap:0;pointer-events:auto}
-  .hero-kicker{font-size:11px;line-height:1.6;letter-spacing:.14em;max-width:420px;padding:0;margin:12px 0 18px;opacity:1;transform:none}
-  .hero-ctas{width:100%;max-width:460px;opacity:1;transform:none;gap:10px}
-  .hero-ctas a{min-height:48px;display:flex;align-items:center;justify-content:center;padding:12px 20px}
+  .hero-kicker{font-size:11px;line-height:1.6;letter-spacing:.14em;max-width:420px;padding:0;margin:4px 0 14px;opacity:1;transform:none}
+  .hero-ctas{width:100%;max-width:460px;opacity:1;transform:none;gap:10px;flex-direction:row;flex-wrap:nowrap;justify-content:center}
+  .hero-ctas a{min-height:48px;display:flex;align-items:center;justify-content:center;padding:10px 16px;width:auto;flex:0 1 auto;white-space:nowrap}
   .scroll-cue{display:none}
   section{padding:72px max(24px,env(safe-area-inset-right)) 72px max(24px,env(safe-area-inset-left));scroll-margin-top:76px}
   .author-grid{gap:24px}
@@ -444,19 +444,19 @@ footer .brand{font-size:16px}
   #mute-btn,#theme-btn{bottom:calc(18px + env(safe-area-inset-bottom))}
 }
 @media (max-width:767px){
-  .hero-ctas a{width:100%;max-width:360px}
+  .hero-ctas a{width:auto;min-width:0;max-width:none;font-size:clamp(10px,2.9vw,12px);letter-spacing:.04em;padding-inline:clamp(10px,4vw,20px)}
   .hero-ctas{max-width:360px}
   .cta-row .cta-primary,.cta-row .cta-outline{width:100%;max-width:360px}
   .theme,.compare-col,.ba-panel{padding:26px 22px}
 }
 @media (min-width:600px) and (max-width:1366px) and (pointer:coarse){
   .hero-ctas{flex-direction:row;flex-wrap:nowrap}
-  .hero-ctas a{width:auto;flex:1}
-  #icv{height:clamp(180px, min(62vw,calc(100svh - 215px)),540px)}
+  .hero-ctas a{width:auto;flex:0 1 auto;min-width:150px}
+  #icv{height:clamp(420px,82vw,820px)}
 }
 @media (max-height:480px) and (orientation:landscape) and (pointer:coarse){
-  header#top{padding-top:68px}
-  #icv{height:clamp(145px,45svh,240px)}
+  header#top{padding-top:62px}
+  /* Keep the artwork large even when the action row falls below the fold. */
 }
 @media (min-width:768px) and (max-width:1023px){
   nav .nav-links{gap:12px}
@@ -1129,10 +1129,10 @@ function resize(){
   var REF = refAspect(w);
   var compact = compactHero();
   var zoom = Math.max(STYLE.patternZoom, 0.2);
-  if (compact) zoom *= 0.78;   // works at EVERY aspect
+  if (compact) zoom *= 1.04;   // fill the dedicated scene, not the remaining viewport
   renderer.setSize(w, h);
   var drop = 0, NAV_PX = STYLE.navPad;   // pattern top gap under the nav
-  if (compact) REF = 1.05;
+  if (compact) REF = 0.90;
   if (CFG.camera.ortho){
     var s0 = CFG.camera.orthoSize / zoom;
     var s = s0 * Math.max(1, REF/a);
@@ -1154,6 +1154,18 @@ function resize(){
     cam.aspect = a;
   }
   if (compact) drop = 0;
+  if (compact) {
+    /* Fit the cloth to the actual canvas with a small edge margin. The
+       near face of the animated volume can project farther than its rest plane. */
+    var fitHalf = Math.max(CFG.cloth.h/2, CFG.cloth.w/(2*a)) / 0.92;
+    var depth = Math.max(0.1, basePos.z - CFG.clothT.pz);
+    if (CFG.camera.ortho){
+      cam.left=-fitHalf*a; cam.right=fitHalf*a; cam.top=fitHalf; cam.bottom=-fitHalf;
+    } else {
+      cam.fov=2*Math.atan(fitHalf/depth)*180/Math.PI;
+      cam.aspect=a;
+    }
+  }
   // shift camera + target down by the extra half-height, so the
   // designed frame hugs the top edge and slack falls below
   cam.position.set(basePos.x, basePos.y - drop, basePos.z);
