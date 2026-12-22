@@ -22,6 +22,5 @@ function if present. It does not itself send data or retain a log; attach an
 owner-approved analytics service to collect aggregate totals. Do not enable
 tracking without the appropriate site privacy/consent configuration.
 
-The Amazon link uses the previously recorded Kindle ASIN B0H7XPTPNV; Amazon
-returned an unsupported-session error during the latest verification attempt.
+The Amazon link uses the author-confirmed Kindle ASIN B0HTKKFM2T.
 The selector includes a localized title/author search link as a fallback.
