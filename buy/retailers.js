@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const ASIN = 'B0H7XPTPNV';
+  const ASIN = 'B0HTKKFM2T';
   const countries = {
     US:['United States','amazon.com'], GB:['United Kingdom','amazon.co.uk'],
     CA:['Canada','amazon.ca'], AU:['Australia','amazon.com.au'],
